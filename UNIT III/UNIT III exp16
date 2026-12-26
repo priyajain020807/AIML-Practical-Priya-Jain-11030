@@ -1,0 +1,63 @@
+# Semantic Network using Dictionary
+knowledge_base = {
+    "Priya": {
+        "is_a": "Student",
+        "studies": "Python"
+    },
+    "Student": {
+        "is_a": "Person"
+    },
+    "Python": {
+        "is_a": "Programming Language"
+    }
+}
+
+# Display Semantic Network
+print("Semantic Network:")
+for entity, relations in knowledge_base.items():
+    for relation, value in relations.items():
+        print(entity, "--", relation, "-->", value)
+
+
+# Forward Chaining
+facts = [
+    ("Priya", "is_a", "Student"),
+    ("Student", "is_a", "Person"),
+    ("Priya", "studies", "Python")
+]
+
+rules = [
+    ("is_a", "Student", "is_a", "Person"),
+    ("studies", "Python", "is_a", "Programming Language")
+]
+
+def forward_chaining(facts, rules):
+    new_facts = True
+
+    while new_facts:
+        new_facts = False
+
+        for rule in rules:
+            relation1, value1, relation2, value2 = rule
+
+            for fact in facts[:]:
+                subject, rel, obj = fact
+
+                if rel == relation1 and obj == value1:
+                    inferred_fact = (subject, relation2, value2)
+
+                    if inferred_fact not in facts:
+                        facts.append(inferred_fact)
+                        print("New Fact:", inferred_fact)
+                        new_facts = True
+
+    return facts
+
+
+# Execute Forward Chaining
+print("\nForward Chaining Results:")
+result = forward_chaining(facts, rules)
+
+print("\nFinal Knowledge Base:")
+for fact in result:
+    print(fact)

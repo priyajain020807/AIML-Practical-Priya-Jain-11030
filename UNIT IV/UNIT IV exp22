@@ -1,0 +1,52 @@
+# Weather Prediction Using a Probabilistic Model
+
+def predict_weather(temperature, humidity):
+
+    # Probabilistic weather model
+    probabilities = {
+        "Sunny": 0.0,
+        "Cloudy": 0.0,
+        "Rainy": 0.0
+    }
+
+    # Assign probabilities based on observations
+    if temperature >= 30 and humidity < 50:
+        probabilities["Sunny"] = 0.85
+        probabilities["Cloudy"] = 0.10
+        probabilities["Rainy"] = 0.05
+
+    elif humidity >= 70:
+        probabilities["Sunny"] = 0.05
+        probabilities["Cloudy"] = 0.25
+        probabilities["Rainy"] = 0.70
+
+    elif temperature < 25 and humidity >= 50:
+        probabilities["Sunny"] = 0.10
+        probabilities["Cloudy"] = 0.65
+        probabilities["Rainy"] = 0.25
+
+    else:
+        probabilities["Sunny"] = 0.50
+        probabilities["Cloudy"] = 0.35
+        probabilities["Rainy"] = 0.15
+
+    # Find most probable weather
+    prediction = max(probabilities, key=probabilities.get)
+
+    print("\nWeather Prediction")
+    print("------------------")
+
+    for weather, probability in probabilities.items():
+        print(weather, ":", probability * 100, "%")
+
+    print("\nPredicted Weather:", prediction)
+
+
+# User input
+temperature = float(input("Enter temperature (°C): "))
+humidity = float(input("Enter humidity (%): "))
+
+if 0 <= humidity <= 100:
+    predict_weather(temperature, humidity)
+else:
+    print("Invalid humidity value!")

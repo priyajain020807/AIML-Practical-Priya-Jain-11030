@@ -1,0 +1,33 @@
+# Uncertain Reasoning Using Confidence Factors
+
+# Knowledge Base with rules and confidence factors
+rules = {
+    "fever": 0.8,
+    "cough": 0.7,
+    "headache": 0.6
+}
+
+print("Uncertain Reasoning System")
+print("--------------------------")
+
+# Get user symptoms
+symptoms = input("Enter symptoms (fever, cough, headache): ")
+symptoms = [s.strip().lower() for s in symptoms.split(",")]
+
+# Calculate confidence factor
+total_cf = 0
+count = 0
+
+for symptom in symptoms:
+    if symptom in rules:
+        total_cf += rules[symptom]
+        count += 1
+
+if count > 0:
+    confidence = total_cf / count
+
+    print("\nPossible Condition: Common Illness")
+    print("Confidence Factor:", round(confidence, 2))
+    print("Confidence Percentage:", round(confidence * 100, 2), "%")
+else:
+    print("No matching rules found.")

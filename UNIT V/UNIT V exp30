@@ -1,0 +1,44 @@
+# Loan Approval System using Rule-Based Classification
+
+from sklearn.metrics import precision_score, recall_score, f1_score
+
+# Sample dataset
+# Features: [Income, Credit Score]
+# Labels: 1 = Approved, 0 = Rejected
+
+actual = [1, 0, 1, 0, 1, 0, 1, 0]
+
+income = [50000, 20000, 60000, 25000,
+          45000, 18000, 70000, 30000]
+
+credit_score = [750, 550, 800, 600,
+                720, 500, 780, 580]
+
+predicted = []
+
+# Rule-based classification
+for i in range(len(income)):
+
+    if income[i] >= 40000 and credit_score[i] >= 650:
+        predicted.append(1)
+    else:
+        predicted.append(0)
+
+# Calculate evaluation metrics
+precision = precision_score(actual, predicted)
+recall = recall_score(actual, predicted)
+f1 = f1_score(actual, predicted)
+
+# Display results
+print("Loan Approval Prediction")
+print("------------------------")
+
+for i in range(len(income)):
+    result = "Approved" if predicted[i] == 1 else "Rejected"
+    print("Applicant", i + 1, ":", result)
+
+print("\nEvaluation Metrics")
+print("------------------")
+print("Precision:", round(precision, 2))
+print("Recall:", round(recall, 2))
+print("F1-Score:", round(f1, 2))

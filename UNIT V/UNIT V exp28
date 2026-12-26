@@ -1,0 +1,59 @@
+# Bias-Variance Tradeoff using Decision Tree Classifier
+
+import matplotlib.pyplot as plt
+from sklearn.datasets import make_moons
+from sklearn.model_selection import train_test_split
+from sklearn.tree import DecisionTreeClassifier
+from sklearn.metrics import accuracy_score
+
+# Generate dataset
+X, y = make_moons(n_samples=300, noise=0.25, random_state=42)
+
+# Split dataset
+X_train, X_test, y_train, y_test = train_test_split(
+    X, y, test_size=0.3, random_state=42
+)
+
+# Different model complexities
+depths = [1, 2, 3, 5, 10, None]
+
+train_scores = []
+test_scores = []
+
+# Train classifiers
+for depth in depths:
+    model = DecisionTreeClassifier(
+        max_depth=depth,
+        random_state=42
+    )
+
+    model.fit(X_train, y_train)
+
+    # Predictions
+    train_pred = model.predict(X_train)
+    test_pred = model.predict(X_test)
+
+    # Calculate accuracy
+    train_acc = accuracy_score(y_train, train_pred)
+    test_acc = accuracy_score(y_test, test_pred)
+
+    train_scores.append(train_acc)
+    test_scores.append(test_acc)
+
+    print("\nModel Depth:", depth)
+    print("Training Accuracy:", round(train_acc, 3))
+    print("Testing Accuracy:", round(test_acc, 3))
+
+# Plot accuracy comparison
+plt.plot(depths[:-1] + [15], train_scores,
+         marker='o', label='Training Accuracy')
+
+plt.plot(depths[:-1] + [15], test_scores,
+         marker='o', label='Testing Accuracy')
+
+plt.xlabel("Model Complexity (Tree Depth)")
+plt.ylabel("Accuracy")
+plt.title("Bias-Variance Tradeoff")
+plt.legend()
+plt.grid()
+plt.show()

@@ -1,0 +1,43 @@
+# Bayesian Network: Burglary-Alarm Problem
+
+# Prior probabilities
+P_B = 0.001
+P_E = 0.002
+
+# Conditional probabilities of Alarm
+P_A_BE = 0.95
+P_A_BnE = 0.94
+P_A_nBE = 0.29
+P_A_nBnE = 0.001
+
+# Conditional probabilities of John calling
+P_J_A = 0.90
+P_J_nA = 0.05
+
+# Calculate probability of Alarm
+P_A = (
+    P_A_BE * P_B * P_E +
+    P_A_BnE * P_B * (1 - P_E) +
+    P_A_nBE * (1 - P_B) * P_E +
+    P_A_nBnE * (1 - P_B) * (1 - P_E)
+)
+
+# Calculate joint probability P(Burglary, Alarm, JohnCalls)
+P_B_A_J = P_B * (
+    P_E * P_A_BE +
+    (1 - P_E) * P_A_BnE
+) * P_J_A
+
+# Calculate probability of John calling
+P_J = P_A * P_J_A + (1 - P_A) * P_J_nA
+
+# Calculate posterior probability P(Burglary | JohnCalls)
+P_B_J = P_B_A_J / P_J
+
+print("Bayesian Network: Burglary-Alarm Problem")
+print("----------------------------------------")
+print("Probability of Alarm:", round(P_A, 6))
+print("Joint Probability P(B, A, J):", round(P_B_A_J, 8))
+print("Probability of John Calling:", round(P_J, 6))
+print("Posterior P(Burglary | JohnCalls):", round(P_B_J, 6))
+print("Posterior Percentage:", round(P_B_J * 100, 2), "%")

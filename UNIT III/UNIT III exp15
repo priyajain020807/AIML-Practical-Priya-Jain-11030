@@ -1,0 +1,75 @@
+# Resolution and Unification in First Order Logic
+
+# Unification function
+def unify(x, y, substitution=None):
+    if substitution is None:
+        substitution = {}
+
+    if x == y:
+        return substitution
+
+    if isinstance(x, str) and x.islower():
+        substitution[x] = y
+        return substitution
+
+    if isinstance(y, str) and y.islower():
+        substitution[y] = x
+        return substitution
+
+    return None
+
+
+# Resolution function
+def resolution(clause1, clause2):
+    for literal1 in clause1:
+        for literal2 in clause2:
+
+            # Check complementary literals
+            if literal1[0] == "~" + literal2[0] or \
+               literal2[0] == "~" + literal1[0]:
+
+                substitution = unify(
+                    literal1[1], literal2[1]
+                )
+
+                if substitution is not None:
+                    new_clause = [
+                        l for l in clause1
+                        if l != literal1
+                    ] + [
+                        l for l in clause2
+                        if l != literal2
+                    ]
+
+                    return new_clause
+
+    return None
+
+
+# Knowledge Base
+# All humans are mortal: ~Human(x) OR Mortal(x)
+# Socrates is human: Human(Socrates)
+knowledge_base = [
+    [("~Human", "x"), ("Mortal", "x")],
+    [("Human", "Socrates")]
+]
+
+print("First Order Logic Resolution")
+
+print("\nKnowledge Base:")
+for clause in knowledge_base:
+    print(clause)
+
+# Apply resolution
+result = resolution(
+    knowledge_base[0],
+    knowledge_base[1]
+)
+
+print("\nAfter Resolution:")
+print(result)
+
+if result == [("Mortal", "Socrates")]:
+    print("\nTheorem Proved: Socrates is Mortal.")
+else:
+    print("\nTheorem could not be proved.")

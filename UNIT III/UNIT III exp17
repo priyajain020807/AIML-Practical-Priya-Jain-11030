@@ -1,0 +1,45 @@
+# Legal Eligibility Checker
+
+print("===== Legal Eligibility Checker =====")
+
+# Get user details
+name = input("Enter your name: ")
+age = int(input("Enter your age: "))
+
+print("\nSelect an option:")
+print("1. Voting Eligibility")
+print("2. Driving Eligibility")
+print("3. Employment Eligibility")
+
+choice = int(input("\nEnter your choice (1-3): "))
+
+# Rule-based reasoning
+if choice == 1:
+    # Voting eligibility in India
+    if age >= 18:
+        print("\n", name, "is eligible to vote.")
+    else:
+        print("\n", name, "is not eligible to vote.")
+
+elif choice == 2:
+    # Basic private motor vehicle age check in India
+    if age >= 18:
+        print("\n", name, "meets the basic age requirement")
+        print("for a private motor vehicle licence.")
+        print("Other legal requirements must also be fulfilled.")
+    else:
+        print("\n", name, "does not meet the basic age requirement.")
+
+elif choice == 3:
+    # Simplified employment eligibility check
+    if age >= 18:
+        print("\n", name, "meets the basic age condition")
+        print("for general adult employment.")
+    else:
+        print("\n", name, "may only work under applicable")
+        print("child and adolescent labour laws.")
+
+else:
+    print("\nInvalid choice!")
+
+print("\nThank you for using the system.")

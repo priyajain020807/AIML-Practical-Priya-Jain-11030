@@ -1,0 +1,57 @@
+# Blocks World Problem
+
+blocks = ['A', 'B', 'C']
+
+# Define the initial state
+on = [('A', 'B')]
+on_table = ['B', 'C']
+clear = ['A', 'C']
+
+# Display the current state
+print("Blocks World State:")
+print("On:", on)
+print("On Table:", on_table)
+print("Clear:", clear)
+
+
+# Function to check state validity
+def check_validity(blocks, on, on_table, clear):
+
+    # Check that every block is accounted for
+    placed = set(on_table)
+
+    for top, bottom in on:
+        if top in placed:
+            return False
+        placed.add(top)
+
+    if placed != set(blocks):
+        return False
+
+    # A block cannot be on itself
+    for top, bottom in on:
+        if top == bottom:
+            return False
+
+    # A block cannot support multiple blocks
+    supports = [bottom for top, bottom in on]
+
+    if len(supports) != len(set(supports)):
+        return False
+
+    # Check clear blocks
+    occupied = set(bottom for top, bottom in on)
+
+    expected_clear = set(blocks) - occupied
+
+    if set(clear) != expected_clear:
+        return False
+
+    return True
+
+
+# Check the state
+if check_validity(blocks, on, on_table, clear):
+    print("\nThe Blocks World state is VALID.")
+else:
+    print("\nThe Blocks World state is INVALID.")

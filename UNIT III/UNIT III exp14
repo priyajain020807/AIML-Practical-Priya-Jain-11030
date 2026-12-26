@@ -1,0 +1,50 @@
+# University Course Advisory System
+
+# Available elective courses
+courses = {
+    "AI": ["Artificial Intelligence", "Machine Learning",
+           "Deep Learning"],
+    "Programming": ["Python Programming", "Java Programming",
+                    "C++ Programming"],
+    "Data Science": ["Data Analytics", "Big Data",
+                     "Data Visualization"],
+    "Web Development": ["HTML and CSS", "JavaScript",
+                        "Full Stack Development"],
+    "Cyber Security": ["Network Security", "Ethical Hacking",
+                       "Cryptography"]
+}
+
+# Display available interests
+print("===== University Course Advisory System =====")
+
+print("\nAvailable Interests:")
+for interest in courses:
+    print("-", interest)
+
+# Get student details
+name = input("\nEnter Student Name: ")
+
+interests = input(
+    "Enter your interests (comma separated): "
+).split(",")
+
+# Recommend courses
+print("\nRecommended Elective Courses for", name, ":")
+
+found = False
+
+for interest in interests:
+    interest = interest.strip().title()
+
+    if interest in courses:
+        print("\nInterest:", interest)
+
+        for course in courses[interest]:
+            print("-", course)
+
+        found = True
+
+if not found:
+    print("No matching courses found.")
+
+print("\nThank you for using the Course Advisory System!")

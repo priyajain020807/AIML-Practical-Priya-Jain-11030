@@ -1,0 +1,45 @@
+# Naive Bayes Classification
+
+from sklearn.naive_bayes import GaussianNB
+
+# Dataset
+# Features: [Weather, Temperature]
+# Weather: 0 = Sunny, 1 = Rainy
+# Temperature: 0 = Cool, 1 = Hot
+
+X = [
+    [0, 1],
+    [0, 1],
+    [1, 0],
+    [1, 0],
+    [0, 0],
+    [1, 1]
+]
+
+# Labels: 0 = No, 1 = Yes
+y = [0, 0, 1, 1, 0, 1]
+
+# Create Naive Bayes model
+model = GaussianNB()
+
+# Train the model
+model.fit(X, y)
+
+# New observation
+new_data = [[1, 0]]
+
+# Predict class
+prediction = model.predict(new_data)
+
+# Calculate class probabilities
+probabilities = model.predict_proba(new_data)
+
+print("Naive Bayes Classification")
+print("--------------------------")
+
+print("Predicted Class:",
+      "Yes" if prediction[0] == 1 else "No")
+
+print("\nClass Probabilities:")
+print("Probability of No:", round(probabilities[0][0], 4))
+print("Probability of Yes:", round(probabilities[0][1], 4))

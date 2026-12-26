@@ -1,0 +1,39 @@
+# Rule-Based Expert System for Car Fault Diagnosis
+
+print("===== Car Fault Diagnosis Expert System =====")
+
+# Take input from user
+battery = input("Is the battery weak? (yes/no): ").lower()
+starting = input("Is the engine failing to start? (yes/no): ").lower()
+noise = input("Is there an unusual engine noise? (yes/no): ").lower()
+overheating = input("Is the engine overheating? (yes/no): ").lower()
+lights = input("Are the headlights dim? (yes/no): ").lower()
+
+print("\n===== Diagnosis Result =====")
+
+# IF-THEN production rules
+
+if battery == "yes" and lights == "yes":
+    print("Problem: Weak or discharged battery.")
+    print("Suggestion: Get the battery and charging system checked.")
+
+elif starting == "yes" and battery == "no":
+    print("Problem: Possible starter motor or ignition issue.")
+    print("Suggestion: Get the starting system inspected.")
+
+elif overheating == "yes":
+    print("Problem: Possible cooling system fault.")
+    print("Suggestion: Stop driving safely and get the cooling system checked.")
+
+elif noise == "yes":
+    print("Problem: Possible engine mechanical issue.")
+    print("Suggestion: Get the engine inspected by a mechanic.")
+
+elif battery == "no" and starting == "no" and noise == "no" and overheating == "no":
+    print("No common fault detected from the given symptoms.")
+
+else:
+    print("Diagnosis is uncertain.")
+    print("Consult a qualified mechanic.")
+
+print("\nThank you for using the Expert System.")

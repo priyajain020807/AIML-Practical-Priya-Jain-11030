@@ -1,0 +1,36 @@
+# Student Exam Performance Prediction
+
+print("Student Exam Performance Prediction")
+print("------------------------------------")
+
+# Accept student details
+name = input("Enter student name: ")
+attendance = float(input("Enter attendance percentage: "))
+internal_marks = float(input("Enter internal assessment marks (out of 50): "))
+
+# Validate input
+if not (0 <= attendance <= 100 and 0 <= internal_marks <= 50):
+    print("Invalid input! Please enter valid values.")
+
+else:
+    # Rule-based prediction
+    if attendance >= 75 and internal_marks >= 35:
+        performance = "Excellent"
+        result = "High chance of good performance"
+
+    elif attendance >= 60 and internal_marks >= 25:
+        performance = "Average"
+        result = "Moderate chance of good performance"
+
+    else:
+        performance = "Needs Improvement"
+        result = "May need additional preparation"
+
+    # Display prediction
+    print("\nStudent Performance Report")
+    print("--------------------------")
+    print("Student Name:", name)
+    print("Attendance:", attendance, "%")
+    print("Internal Marks:", internal_marks, "/50")
+    print("Predicted Performance:", performance)
+    print("Prediction:", result)
